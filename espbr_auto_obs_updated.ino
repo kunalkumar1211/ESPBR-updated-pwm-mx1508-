@@ -40,10 +40,13 @@ void setup() {
 } 
 
 void loop() {
-  
-  if( SerialBT.available())
-  { cmnd = (char)SerialBT.read();
-    delay(10);
+   if (SerialBT.available()) {
+    char latestCmd = cmnd;
+    // Fast-forward through the buffer to grab the newest command
+    while (SerialBT.available()) {
+      latestCmd = (char)SerialBT.read();
+    }
+    cmnd = latestCmd; // Save the newest command
   }
   
   if(digitalRead(trig)==LOW) avoid();
